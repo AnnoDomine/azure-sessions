@@ -35,6 +35,7 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 | **DevSecOps 14** | Modern Application Deployments (Azure Functions, Managed Identity & Key Vault Leak) | [`single_cmd_collection/devsecops14/`](./single_cmd_collection/devsecops14/) |
 | **DevSecOps 15** | AI in Azure (Azure AI Foundry, Entra ID RBAC, Python SDK & Embeddings RAG) | [`single_cmd_collection/devsecops15/`](./single_cmd_collection/devsecops15/) |
 | **DevSecOps 16** | AI Security on Azure (Prompt Injection, Foundry Agents, RBAC & Guardrails) | [`single_cmd_collection/devsecops16/`](./single_cmd_collection/devsecops16/) |
+| **IAM 5** | Non-Human Identities (Managed Identities, IMDS & Azure Storage RBAC) | [`single_cmd_collection/iam5/`](./single_cmd_collection/iam5/) |
 
 ---
 
@@ -72,7 +73,8 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
     ├── devsecops13/           # Einzelbefehle, Cheat Sheet & Solutions für DevSecOps 13
     ├── devsecops14/           # Einzelbefehle & Security-Doku für DevSecOps 14
     ├── devsecops15/           # Einzelbefehle & RAG/RBAC-Doku für DevSecOps 15
-    └── devsecops16/           # Einzelbefehle & AI-Security-Doku für DevSecOps 16
+    ├── devsecops16/           # Einzelbefehle & AI-Security-Doku für DevSecOps 16
+    └── iam5/                  # Einzelbefehle & Managed-Identity-/IMDS-Doku für IAM 5
 ```
 
 ---
@@ -268,6 +270,14 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 - **Indirect Prompt Injection im RAG-Kontext**: Aufbau eines realen Foundry Agents (`03-demo2-real-agent.py` via `azure-ai-agents` & `DefaultAzureCredential`) mit Vector Store und File Search auf `vacation-policy.txt` sowie Zuweisung der Entra-ID-RBAC-Rollen (`Azure AI Developer`, `Cognitive Services OpenAI Contributor`, `Foundry User`)
 - **Detected ≠ Blocked (`Annotate-Only`)**: Nachweis der Konfigurationslücke bei benutzerdefinierten Content-Policies mit deaktivierter Blockierung (`x-policy-id`, `"detected": true, "filtered": false`)
 - **Explizite Guardrails im Foundry Portal**: Konfiguration der Risiken `User prompt attack` (`user input`) und `Document attack` (`user input` + `tool response` für File Search/RAG) mit Action `Annotate and block` sowie Zuweisung direkt auf Agent-Ebene
+
+### IAM 5 – Non-Human Identities (Managed Identities, IMDS & Storage RBAC)
+
+- **System-Assigned Managed Identity**: Bereitstellung einer Ubuntu-22.04-VM (`vm-mi-demo`) mit aktivierter System-Assigned Managed Identity (`--assign-identity`) und dynamischer Extraktion von `PRINCIPAL_ID`, `VM_IP` und `SUB_ID`
+- **Data-Plane RBAC ohne Account-Keys**: Zuweisung von `Storage Blob Data Contributor` für den eigenen Entra-ID-Benutzer, Erstellung des Containers `testfiles` und Upload von `demo-file.txt` per `--auth-mode login`
+- **Zero-Secret VM-Authentifizierung**: Installation der Azure CLI auf der VM, schlüsselloser Login via `az login --identity --allow-no-subscriptions` sowie Vergleich des Zugriffs vor und nach der Rollenzuweisung (`AuthN` vs. `AuthZ`)
+- **Azure IMDS & Blob REST API**: Direkter OAuth2-Token-Abruf über den lokalen Instance Metadata Service (`http://169.254.169.254/metadata/identity/oauth2/token` mit Header `Metadata:true`) für `https://storage.azure.com/` und authentifizierter REST-API-Call mit `Authorization: Bearer $TOKEN`
+- **Least Privilege & Revocation**: Granulare Vergabe (`az role assignment create`) und gezielter Entzug (`az role assignment delete`) der Rolle `Storage Blob Data Reader` für den `ServicePrincipal` der VM auf Storage-Account-Ebene sowie Cleanup (`az group delete --yes --no-wait`)
 
 ---
 
