@@ -2,7 +2,7 @@
 # ==============================================================================
 # INIT.SH – SYSTEM- & TOOL-CHECK / INSTALLATION FÜR UBUNTU / DEBIAN
 # ==============================================================================
-# Prüft alle für die Sessions (Cloud 1–9 & DevSecOps 1–13) benötigten CLI-Tools
+# Prüft alle für die Sessions (Cloud 1–9 & DevSecOps 1–13 & IAM 1-8) benötigten CLI-Tools
 # und installiert fehlende Binaries automatisch über offizielle Paketquellen
 # bzw. verifizierte Releases.
 #

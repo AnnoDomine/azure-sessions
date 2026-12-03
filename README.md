@@ -36,6 +36,7 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 | **DevSecOps 15** | AI in Azure (Azure AI Foundry, Entra ID RBAC, Python SDK & Embeddings RAG) | [`single_cmd_collection/devsecops15/`](./single_cmd_collection/devsecops15/) |
 | **DevSecOps 16** | AI Security on Azure (Prompt Injection, Foundry Agents, RBAC & Guardrails) | [`single_cmd_collection/devsecops16/`](./single_cmd_collection/devsecops16/) |
 | **IAM 5** | Non-Human Identities (Managed Identities, IMDS & Azure Storage RBAC) | [`single_cmd_collection/iam5/`](./single_cmd_collection/iam5/) |
+| **IAM 8** | Hybrid Identity (Entra Identity Bridge, DC1 & AD DS – Basis script von Stan) | [`single_cmd_collection/iam8/`](./single_cmd_collection/iam8/) |
 
 ---
 
@@ -74,7 +75,8 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
     ├── devsecops14/           # Einzelbefehle & Security-Doku für DevSecOps 14
     ├── devsecops15/           # Einzelbefehle & RAG/RBAC-Doku für DevSecOps 15
     ├── devsecops16/           # Einzelbefehle & AI-Security-Doku für DevSecOps 16
-    └── iam5/                  # Einzelbefehle & Managed-Identity-/IMDS-Doku für IAM 5
+    ├── iam5/                  # Einzelbefehle & Managed-Identity-/IMDS-Doku für IAM 5
+    └── iam8/                  # Einzelbefehle & Hybrid-Identity-/DC1-Doku für IAM 8
 ```
 
 ---
@@ -278,6 +280,14 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 - **Zero-Secret VM-Authentifizierung**: Installation der Azure CLI auf der VM, schlüsselloser Login via `az login --identity --allow-no-subscriptions` sowie Vergleich des Zugriffs vor und nach der Rollenzuweisung (`AuthN` vs. `AuthZ`)
 - **Azure IMDS & Blob REST API**: Direkter OAuth2-Token-Abruf über den lokalen Instance Metadata Service (`http://169.254.169.254/metadata/identity/oauth2/token` mit Header `Metadata:true`) für `https://storage.azure.com/` und authentifizierter REST-API-Call mit `Authorization: Bearer $TOKEN`
 - **Least Privilege & Revocation**: Granulare Vergabe (`az role assignment create`) und gezielter Entzug (`az role assignment delete`) der Rolle `Storage Blob Data Reader` für den `ServicePrincipal` der VM auf Storage-Account-Ebene sowie Cleanup (`az group delete --yes --no-wait`)
+
+### IAM 8 – Hybrid Identity (Entra Identity Bridge & Domain Controller DC1)
+
+*Basis script von Stan*
+
+- **Netzwerk- & RDP-Absicherung**: Bereitstellung von VNet (`10.0.0.0/16`), Subnetz (`snet-dc1`, `10.0.0.0/24`), statischer Standard-Public-IP (`pip-dc1`), NIC (`nic-dc1`) sowie NSG (`nsg-dc1`) mit auf die eigene öffentliche `/32`-IP begrenzter RDP-Regel (`Allow-RDP-From-My-IP`)
+- **Domain Controller VM (`DC1`)**: Erstellung einer Windows-Server-2022-Datacenter-Gen2-VM (`Standard_D2s_v6`, `StandardSSD_LRS`) mit verdeckter Passwortabfrage und Port-3389-Freigabe (`az vm open-port`)
+- **Active Directory & Entra Connect**: Promotion von `DC1` zum Domain Controller (`Install-ADDSForest` für `corp.contoso.com`), Anlage von OUs über `dsa.msc` und Vorbereitung von Microsoft Entra Connect (`C:\Temp`, `https://entra.microsoft.com`)
 
 ---
 

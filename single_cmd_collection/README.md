@@ -36,3 +36,4 @@ Zur initialen Prüfung und Installation aller benötigten CLI-Werkzeuge steht im
 | [`DevSecOps 15`](./devsecops15/README.md) | DevSecOps 15 - AI in Azure (Azure AI Foundry, Entra ID RBAC, Python SDK & Embeddings RAG) |
 | [`DevSecOps 16`](./devsecops16/README.md) | DevSecOps 16 - AI Security on Azure (Prompt Injection, Foundry Agents, RBAC & Guardrails) |
 | [`IAM 5`](./iam5/README.md) | IAM 5 - Non-Human Identities (Managed Identities, IMDS & Azure Storage RBAC) |
+| [`IAM 8`](./iam8/README.md) | IAM 8 - Hybrid Identity (Entra Identity Bridge, DC1 & AD DS – Basis script von Stan) |
