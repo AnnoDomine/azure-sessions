@@ -1,6 +1,7 @@
 /cloud*.sh
 /devsecops*.sh
 /iam*.sh
+/iam*.ps1
 *.txt
 missing_docs.md
 

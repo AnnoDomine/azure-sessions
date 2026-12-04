@@ -37,6 +37,7 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 | **DevSecOps 16** | AI Security on Azure (Prompt Injection, Foundry Agents, RBAC & Guardrails) | [`single_cmd_collection/devsecops16/`](./single_cmd_collection/devsecops16/) |
 | **IAM 5** | Non-Human Identities (Managed Identities, IMDS & Azure Storage RBAC) | [`single_cmd_collection/iam5/`](./single_cmd_collection/iam5/) |
 | **IAM 8** | Hybrid Identity (Entra Identity Bridge, DC1 & AD DS – Basis script von Stan) | [`single_cmd_collection/iam8/`](./single_cmd_collection/iam8/) |
+| **IAM 9** | EntraGoat Stage 1 Walkthrough (PowerShell, Microsoft Graph & SP Privilege Escalation) | [`single_cmd_collection/iam9/`](./single_cmd_collection/iam9/) |
 
 ---
 
@@ -76,7 +77,8 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
     ├── devsecops15/           # Einzelbefehle & RAG/RBAC-Doku für DevSecOps 15
     ├── devsecops16/           # Einzelbefehle & AI-Security-Doku für DevSecOps 16
     ├── iam5/                  # Einzelbefehle & Managed-Identity-/IMDS-Doku für IAM 5
-    └── iam8/                  # Einzelbefehle & Hybrid-Identity-/DC1-Doku für IAM 8
+    ├── iam8/                  # Einzelbefehle & Hybrid-Identity-/DC1-Doku für IAM 8
+    └── iam9/                  # PowerShell-Einzelbefehle & EntraGoat-Stage-1-Doku für IAM 9
 ```
 
 ---
@@ -289,6 +291,13 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
 - **Domain Controller VM (`DC1`)**: Erstellung einer Windows-Server-2022-Datacenter-Gen2-VM (`Standard_D2s_v6`, `StandardSSD_LRS`) mit verdeckter Passwortabfrage und Port-3389-Freigabe (`az vm open-port`)
 - **Active Directory & Entra Connect**: Promotion von `DC1` zum Domain Controller (`Install-ADDSForest` für `corp.contoso.com`), Anlage von OUs über `dsa.msc` und Vorbereitung von Microsoft Entra Connect (`C:\Temp`, `https://entra.microsoft.com`)
 
+### IAM 9 – EntraGoat Stage 1 Walkthrough (PowerShell & Microsoft Graph)
+
+- **PowerShell-Setup & Tooling (`>= 5.1`)**: Klonen von `Semperis/EntraGoat` (PowerShell-5.1-kompatibel ohne `&&`) und Installation des Microsoft Graph PowerShell SDK (`Install-Module Microsoft.Graph -Scope CurrentUser -Force`)
+- **Identity & Ownership Enumeration**: Auslesen des eigenen Entra-ID-Benutzers und bestehender Directory Roles (`Get-MgUser`, `Get-MgRoleManagementDirectoryRoleAssignment`) sowie Auffinden von Group- und Service-Principal-Ownerships (`Get-MgGroupOwner`, `Get-MgServicePrincipalOwner`)
+- **Service Principal Privilege Escalation**: Inspektion der Directory Roles des Service Principals `Finance Analytics Dashboard`, Injektion eines eigenen Client Secrets (`Add-MgServicePrincipalPassword`) und App-Only-Re-Authentifizierung (`Connect-MgGraph -TenantId $tenantId -ClientSecretCredential $credential`)
+- **Admin-Takeover & Flag-Abruf**: Passwort-Reset des Ziel-Admin-Kontos (`EntraGoat-admin-s1*`) via `Update-MgUser` (`ForceChangePasswordNextSignIn = $false`) und Auslesen der Stage-1-Flag (`onPremisesExtensionAttributes -> extensionAttribute1`) über den Microsoft Graph Explorer (`/v1.0/me`)
+
 ---
 
 ## Hinweise zur Nutzung
@@ -321,3 +330,4 @@ Jede Session enthält modulare Einzelbefehle inklusive ausführlicher Erklärung
     - `minikube`: Lokale Single-Node-Kubernetes-Cluster-Umgebung (DevSecOps 10, DevSecOps 12, DevSecOps 13)
     - `helm`: Kubernetes Package Manager (Helm v3, DevSecOps 13)
     - `kubescape`: Kubernetes Security & Compliance Scanner (DevSecOps 12)
+  - **PowerShell & Microsoft Graph**: Windows PowerShell `>= 5.1` (oder PowerShell 7+), `git` sowie das Modul `Microsoft.Graph` (IAM 9)
